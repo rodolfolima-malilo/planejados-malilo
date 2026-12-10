@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Política de segurança: só carrega scripts e envia dados para os serviços listados. Ao adicionar uma ferramenta nova no GTM, inclua o domínio dela aqui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://tagassistant.google.com https://connect.facebook.net https://*.clarity.ms https://*.doubleclick.net https://www.googleadservices.com https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tagassistant.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com https://tagassistant.google.com https://*.doubleclick.net https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://tagassistant.google.com https://connect.facebook.net https://*.clarity.ms https://*.doubleclick.net https://www.googleadservices.com https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tagassistant.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.googletagmanager.com https://tagassistant.google.com https://*.doubleclick.net https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Assessoria de marketing especializada em venda de móveis planejados · Rodolfo Lima | Malilo</title>
 <meta name="description" content="Sua loja não precisa de mais uma agência. Agende um diagnóstico da sua operação e descubra onde sua loja pode estar perdendo oportunidades de vendas.">
@@ -37,6 +37,11 @@
    títulos = Metropolis ExtraBold (800) · textos = Metropolis Regular (400) */
 @font-face{font-family:"Metropolis";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/metropolis-400.woff2) format("woff2")}
 @font-face{font-family:"Metropolis";font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/metropolis-800.woff2) format("woff2")}
+/* Fontes do sistema ajustadas às medidas da Metropolis, para o texto não "pular" quando ela carrega */
+@font-face{font-family:"Metropolis Fallback";font-weight:400;src:local("Arial"),local("ArialMT");size-adjust:100.22%;ascent-override:79.3%;descent-override:20.5%;line-gap-override:0%}
+@font-face{font-family:"Metropolis Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:102.35%;ascent-override:77.7%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:"Metropolis Fallback Android";font-weight:400;src:local("Roboto"),local("Roboto-Regular");size-adjust:100.85%;ascent-override:78.8%;descent-override:20.3%;line-gap-override:0%}
+@font-face{font-family:"Metropolis Fallback Android";font-weight:800;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:108.55%;ascent-override:73.2%;descent-override:18.9%;line-gap-override:0%}
 
 :root{
   --fundo:#161615;
@@ -54,7 +59,7 @@
   --laranja:#fc5102;
   --ciano:#00aeef;
 
-  --fonte:"Metropolis","Montserrat","Helvetica Neue",Arial,sans-serif;
+  --fonte:"Metropolis","Metropolis Fallback","Metropolis Fallback Android","Helvetica Neue",Arial,sans-serif;
   --container:1180px;
   --gutter:20px;
   --secao:80px;
@@ -68,6 +73,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:var(--fonte);font-weight:400;font-size:16px;line-height:1.6;color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 @media (min-width:768px){body{font-size:17px}}
 img{max-width:100%;height:auto;display:block}
+picture{display:contents}
 h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -327,7 +333,7 @@ a{color:inherit}
 <!-- ================= HERO + FORMULÁRIO ================= -->
 <section class="hero" aria-labelledby="hero-titulo">
   <div class="container">
-    <a class="hero__logo" href="#" aria-label="Malilo, publicidade online"><img src="assets/logo-malilo-branco.png" alt="Malilo — Publicidade online" width="314" height="124"></a>
+    <a class="hero__logo" href="#" aria-label="Malilo, publicidade online"><picture><source srcset="assets/logo-malilo-branco-340.webp" type="image/webp"><img src="assets/logo-malilo-branco-340.png" alt="Malilo — Publicidade online" width="314" height="124"></picture></a>
 
     <div class="hero__grid">
       <div class="hero__conteudo">
@@ -503,7 +509,7 @@ a{color:inherit}
   <div class="container">
     <div class="sobre__grid">
       <figure class="sobre__foto revelar">
-        <img src="assets/rodolfo-lima.jpg" alt="Rodolfo Lima" width="820" height="1230" decoding="async">
+        <picture><source type="image/webp" srcset="assets/rodolfo-lima-480.webp 480w, assets/rodolfo-lima-820.webp 820w" sizes="(min-width: 768px) 420px, calc(100vw - 40px)"><img src="assets/rodolfo-lima-820.jpg" srcset="assets/rodolfo-lima-480.jpg 480w, assets/rodolfo-lima-820.jpg 820w" sizes="(min-width: 768px) 420px, calc(100vw - 40px)" alt="Rodolfo Lima" width="820" height="1230" loading="lazy" decoding="async"></picture>
       </figure>
       <div class="sobre__texto revelar">
         <span class="cab__rotulo">Sobre</span>
@@ -700,7 +706,7 @@ a{color:inherit}
 
 <footer class="rodape">
   <div class="container">
-    <img src="assets/logo-malilo-branco.png" alt="Malilo — Publicidade online" width="314" height="124">
+    <picture><source srcset="assets/logo-malilo-branco-340.webp" type="image/webp"><img src="assets/logo-malilo-branco-340.png" alt="Malilo — Publicidade online" width="314" height="124"></picture>
     <span>© <span id="ano">2026</span> Malilo · Publicidade online · <a href="privacidade/">Política de privacidade</a></span>
   </div>
 </footer>

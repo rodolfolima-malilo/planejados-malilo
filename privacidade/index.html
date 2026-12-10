@@ -21,6 +21,7 @@ body{margin:0;font-family:var(--fonte);font-size:16px;line-height:1.7;color:var(
 header{padding:32px 0 8px}
 header .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header img{height:40px;width:auto;display:block}
+picture{display:contents}
 .voltar{color:var(--texto);font-size:14px;text-decoration:none;border:1px solid var(--borda);border-radius:999px;padding:8px 16px}
 .voltar:hover{border-color:var(--magenta)}
 main{padding:40px 0 64px}
@@ -42,7 +43,7 @@ footer{border-top:1px solid var(--borda);padding:28px 0;font-size:14px;color:var
 
 <header>
   <div class="container">
-    <a href="../" aria-label="Voltar para a página inicial"><img src="../assets/logo-malilo-branco.png" alt="Malilo — Publicidade online" width="314" height="124"></a>
+    <a href="../" aria-label="Voltar para a página inicial"><picture><source srcset="../assets/logo-malilo-branco-340.webp" type="image/webp"><img src="../assets/logo-malilo-branco-340.png" alt="Malilo — Publicidade online" width="314" height="124"></picture></a>
     <a class="voltar" href="../">Voltar</a>
   </div>
 </header>
