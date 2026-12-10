@@ -715,21 +715,13 @@ document.documentElement.classList.add("js");
      CONFIGURAÇÃO — edite só este bloco
      ===================================================================== */
 
-  /* 1) ENVIO DO FORMULÁRIO → E-MAIL
-     Os leads chegam por e-mail via FormSubmit (formsubmit.co), sem servidor próprio.
-
-     ATIVAÇÃO (uma vez só):
-       1. Publique a página no domínio final e envie um lead de teste.
-       2. O FormSubmit manda um e-mail "Activate Form" para o endereço abaixo.
-          Clique em ativar. Antes disso, NENHUM lead é entregue (a página avisa erro).
-       3. Depois de ativar, o FormSubmit envia um código aleatório (ex.: "a1b2c3d4...").
-          Troque o e-mail na URL abaixo por esse código para não expor seu e-mail
-          no código da página:  "https://formsubmit.co/ajax/SEU_CODIGO"
-
-     Para mandar também para CRM/planilha depois, troque por um webhook (Make, n8n)
-     ou Google Apps Script e ajuste enviarLead().
+  /* 1) ENVIO DO FORMULÁRIO → PLANILHA + E-MAIL
+     Os leads vão para um Google Apps Script na conta rodolfo.lima@malilomarketing.com.br
+     (projeto "Leads LP Planejados", dentro da planilha "Leads - LP Planejados").
+     O script grava cada lead na planilha e manda um e-mail de aviso.
+     Se trocar de script, cole aqui a nova URL do App da Web (termina em /exec).
   */
-  const LEAD_ENDPOINT = "https://formsubmit.co/ajax/rodolfo.lima@malilomarketing.com.br";
+  const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbx4dty_-k_4ycGcS1Z4WhzRRD9_1zsvwhfYRIFTj4MKMTGD9bKKzAff20925cJKtJ7O/exec";
 
   /* 2) MARCAS (seção fica oculta se a lista estiver vazia)
        { nome: "Loja Exemplo", logo: "logos/loja-exemplo.png" }  ou  { nome: "Outra Loja" } */
@@ -795,44 +787,32 @@ document.documentElement.classList.add("js");
     status.textContent = msg;
   }
 
-  /* Envio: só considera o lead entregue quando o FormSubmit confirma. */
+  /* Envio: só considera o lead salvo quando o script confirma { ok: true }.
+     O corpo vai como texto simples (sem cabeçalho JSON) para o navegador não
+     fazer a checagem prévia de CORS que o Apps Script não responde. */
   async function enviarLead(dados){
-    if (!LEAD_ENDPOINT) {
-      console.warn("[LP] LEAD_ENDPOINT vazio: o lead abaixo NÃO foi enviado.", dados);
+    if (!LEAD_ENDPOINT || LEAD_ENDPOINT.indexOf("/exec") === -1) {
+      console.warn("[LP] LEAD_ENDPOINT não configurado: o lead abaixo NÃO foi enviado.", dados);
       throw new Error("sem-endpoint");
     }
-    const o = dados.origem || {};
-    const corpo = {
-      "_subject": "Novo lead · Diagnóstico · " + dados.loja,
-      "_template": "table",
-      "_captcha": "false",
-      "Nome": dados.nome,
-      "WhatsApp": dados.whatsapp,
-      "Loja": dados.loja,
-      "Tipo de negócio": dados.tipo_negocio,
-      "Investimento em marketing": dados.investimento_marketing,
-      "Link do WhatsApp": "https://wa.me/55" + dados.whatsapp,
-      "Origem (utm_source)": o.utm_source || "-",
-      "Mídia (utm_medium)": o.utm_medium || "-",
-      "Campanha (utm_campaign)": o.utm_campaign || "-",
-      "Conteúdo (utm_content)": o.utm_content || "-",
-      "Termo (utm_term)": o.utm_term || "-",
-      "gclid / fbclid": (o.gclid || "-") + " / " + (o.fbclid || "-"),
-      "Página": dados.pagina,
-      "Enviado em": new Date(dados.enviado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
-    };
-    const resp = await fetch(LEAD_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(corpo)
-    });
-    let json = {};
-    try { json = await resp.json(); } catch(e) {}
-    if (!resp.ok || String(json.success) !== "true") {
-      console.warn("[LP] FormSubmit não confirmou o envio:", resp.status, json.message || json);
-      throw new Error("nao-confirmado");
+    const ctl = new AbortController();
+    const timer = setTimeout(function(){ ctl.abort(); }, 25000);
+    try {
+      const resp = await fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify(dados),
+        signal: ctl.signal
+      });
+      let json = {};
+      try { json = await resp.json(); } catch(e) {}
+      if (!resp.ok || json.ok !== true) {
+        console.warn("[LP] O script não confirmou o envio:", resp.status, json);
+        throw new Error("nao-confirmado");
+      }
+      return json;
+    } finally {
+      clearTimeout(timer);
     }
-    return json;
   }
 
   /* Conversões (GTM, Meta Pixel, Google Ads, TimTim): só depois da confirmação do envio. */
