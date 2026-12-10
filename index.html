@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Política de segurança: só carrega scripts e envia dados para os serviços listados. Ao adicionar uma ferramenta nova no GTM, inclua o domínio dela aqui. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://tagassistant.google.com https://connect.facebook.net https://*.clarity.ms https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tagassistant.google.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com https://tagassistant.google.com https://td.doubleclick.net https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Assessoria de marketing especializada em venda de móveis planejados · Rodolfo Lima | Malilo</title>
 <meta name="description" content="Sua loja não precisa de mais uma agência. Agende um diagnóstico da sua operação e descubra onde sua loja pode estar perdendo oportunidades de vendas.">
 <meta name="theme-color" content="#161615">
@@ -137,6 +140,7 @@ a{color:inherit}
 .form-acao{margin-top:22px}
 .form-acao .btn{width:100%}
 .form-privacidade{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--texto-3);text-align:center}
+.form-privacidade a,.rodape a{text-decoration:underline;text-underline-offset:2px}
 .form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;line-height:1.5}
 .form-status.is-ok{display:block;background:rgba(31,122,63,.15);border:1px solid rgba(80,190,120,.4);color:#b8f0cb}
 .form-status.is-erro{display:block;background:rgba(230,0,126,.1);border:1px solid rgba(255,79,163,.45);color:#ffc2df}
@@ -387,7 +391,7 @@ a{color:inherit}
           </div>
           <div class="form-acao">
             <button class="btn" type="submit" id="btn-enviar">Solicitar diagnóstico <svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-            <p class="form-privacidade">Seus dados serão usados apenas para entrarmos em contato sobre o diagnóstico.</p>
+            <p class="form-privacidade">Seus dados serão usados apenas para entrarmos em contato sobre o diagnóstico. <a href="privacidade/">Política de privacidade</a>.</p>
           </div>
           <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
         </form>
@@ -697,7 +701,7 @@ a{color:inherit}
 <footer class="rodape">
   <div class="container">
     <img src="assets/logo-malilo-branco.png" alt="Malilo — Publicidade online" width="314" height="124">
-    <span>© <span id="ano">2026</span> Malilo · Publicidade online</span>
+    <span>© <span id="ano">2026</span> Malilo · Publicidade online · <a href="privacidade/">Política de privacidade</a></span>
   </div>
 </footer>
 
@@ -767,7 +771,7 @@ document.documentElement.classList.add("js");
 
   const validadores = {
     nome: function(v){ return v.trim().length >= 2; },
-    whatsapp: function(v){ const d = v.replace(/\D/g,""); return d.length === 10 || d.length === 11; },
+    whatsapp: function(v){ let d = v.replace(/\D/g,""); if ((d.length === 12 || d.length === 13) && d.indexOf("55") === 0) d = d.slice(2); if (d.length !== 10 && d.length !== 11) return false; if (+d.slice(0,2) < 11) return false; if (d.length === 11 && d.charAt(2) !== "9") return false; return !/^(\d)\1+$/.test(d.slice(2)); },
     loja: function(v){ return v.trim().length >= 2; },
     tipo: function(v){ return !!v; },
     investimento: function(v){ return !!v; }
